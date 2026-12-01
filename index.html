@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohavex-Digital</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" data-lang="fr" onclick="applyLanguage('fr')">Français</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="applyLanguage('en')">English</button>
+        <button type="button" class="lang-btn" data-lang="ha" onclick="applyLanguage('ha')">Hausa</button>
+        <button type="button" class="lang-btn" data-lang="ar" onclick="applyLanguage('ar')">العربية</button>
+      </div>
+      <h1>MOHAVEX-DIGITAL</h1>
+      <p class="subtitle" data-i18n="subtitle">The Future of Digital Business — Gagnez avec Vidéos, Statuts &amp; Parrainage</p>
+      <nav class="nav">
+        <a href="index.html" class="active" data-i18n="nav_auth">Inscription / Connexion</a>
+        <a href="packs.html" data-i18n="nav_packs">Packs &amp; Activation</a>
+        <a href="dashboard.html" data-i18n="nav_dash">Tableau de bord</a>
+        <a href="assistance.html" data-i18n="nav_help">Assistance &amp; FAQ</a>
+      </nav>
+    </header>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 data-i18n="reg_title">Créer un compte (Inscription)</h2>
+        <form id="registerForm">
+          <label for="phone" data-i18n="lbl_phone">Numéro de téléphone</label>
+          <input type="tel" id="phone" placeholder="9X XX XX XX" required />
+
+          <label for="email" data-i18n="lbl_email">Adresse Gmail</label>
+          <input type="email" id="email" placeholder="exemple@gmail.com" required />
+          <button type="button" id="sendCodeBtn" data-i18n="btn_send_otp">Envoyer le code sur Gmail</button>
+
+          <div id="otpBox" class="otp-box" style="display:none;">
+            <label for="otpInput" data-i18n="lbl_otp">Entrez le code à 6 chiffres</label>
+            <input type="text" id="otpInput" maxlength="6" placeholder="000000" />
+            <button type="button" id="verifyCodeBtn" class="btn-green" data-i18n="btn_verify_otp">Vérifier le code</button>
+          </div>
+
+          <label for="country" data-i18n="lbl_country">Pays (Utilisateurs iMoney)</label>
+          <select id="country" required>
+            <option value="" data-i18n="opt_country_placeholder">-- Choisir un pays --</option>
+            <option value="Niger" data-i18n="opt_niger">Niger</option>
+          </select>
+
+          <label for="paymentMethod" data-i18n="lbl_pay_method">Moyen de paiement / Retrait</label>
+          <select id="paymentMethod" required>
+            <option value="" data-i18n="opt_pay_placeholder">-- Choisir un moyen --</option>
+            <option value="iMoney">iMoney</option>
+            <option value="NITA">NITA (MyNITA)</option>
+            <option value="Amana">Amana</option>
+            <option value="Airtel Money">Airtel Money</option>
+          </select>
+
+          <label for="referralCode" data-i18n="lbl_ref_code">Code du parrain (Optionnel)</label>
+          <input type="text" id="referralCode" placeholder="MVX-1024" />
+
+          <label for="password" data-i18n="lbl_password">Mot de passe</label>
+          <input type="password" id="password" minlength="6" required />
+
+          <button type="submit" id="registerBtn" disabled data-i18n="btn_register">Terminer l'inscription</button>
+          <p id="regMsg" class="msg"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="login_title">Connexion au compte</h2>
+        <form id="loginForm">
+          <label for="loginEmail" data-i18n="lbl_login_email">Adresse Gmail</label>
+          <input type="email" id="loginEmail" placeholder="exemple@gmail.com" required />
+
+          <label for="loginPassword" data-i18n="lbl_login_pass">Mot de passe</label>
+          <input type="password" id="loginPassword" required />
+
+          <button type="submit" class="btn-green" data-i18n="btn_login">Accéder au tableau de bord</button>
+          <p id="loginMsg" class="msg"></p>
+        </form>
+
+        <div class="info-box">
+          <h3 data-i18n="rules_title">Fonctionnement de la plateforme :</h3>
+          <ul>
+            <li data-i18n="rule_basic">Activation Basic : 2,100 FCFA (Commission Parrain : 500F)</li>
+            <li data-i18n="rule_std">Pack Standard : 5,500 FCFA (Commission Parrain : 1,300F)</li>
+            <li data-i18n="rule_vip">Pack VIP : 12,000 FCFA (Commission Parrain : 3,000F)</li>
+            <li data-i18n="rule_video">Vidéos : 10 FCFA / vidéo</li>
+            <li data-i18n="rule_status">Statut WhatsApp : 1.5 FCFA / vue</li>
+            <li data-i18n="rule_withdraw">Retrait minimum : 2,500 FCFA (iMoney, NITA, Amana, Airtel Money)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
