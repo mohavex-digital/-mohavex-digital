@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohavex-Digital — Assistance &amp; FAQ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" data-lang="fr" onclick="applyLanguage('fr')">Français</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="applyLanguage('en')">English</button>
+        <button type="button" class="lang-btn" data-lang="ha" onclick="applyLanguage('ha')">Hausa</button>
+        <button type="button" class="lang-btn" data-lang="ar" onclick="applyLanguage('ar')">العربية</button>
+      </div>
+      <h1>MOHAVEX-DIGITAL</h1>
+      <p class="subtitle" data-i18n="help_subtitle">Assistance, Foire Aux Questions (FAQ) et règles d'utilisation</p>
+      <nav class="nav">
+        <a href="index.html" data-i18n="nav_auth">Inscription / Connexion</a>
+        <a href="packs.html" data-i18n="nav_packs">Packs &amp; Activation</a>
+        <a href="dashboard.html" data-i18n="nav_dash">Tableau de bord</a>
+        <a href="assistance.html" class="active" data-i18n="nav_help">Assistance &amp; FAQ</a>
+      </nav>
+    </header>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 data-i18n="faq_title">Foire Aux Questions (FAQ)</h2>
+        <div class="faq-item">
+          <h3 data-i18n="faq1_q">1. Comment activer mon compte ?</h3>
+          <p data-i18n="faq1_a">Allez sur Packs &amp; Activation, choisissez un Pack (2,100F, 5,500F ou 12,000F), payez via iMoney, NITA, Amana ou Airtel Money, puis soumettez la référence.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="faq2_q">2. Combien rapportent les vidéos et le Statut WhatsApp ?</h3>
+          <p data-i18n="faq2_a">Chaque vidéo rapporte 10 FCFA et le Statut WhatsApp rapporte 1.5 FCFA par vue après vérification.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="faq3_q">3. Comment atteindre 2,500 FCFA pour retirer ?</h3>
+          <p data-i18n="faq3_a">Le retrait minimum est de 2,500 FCFA. Cumulez vos gains de tâches et vos commissions de parrainage (500F, 1,300F ou 3,000F).</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="faq4_q">4. Quels sont les moyens de retrait disponibles ?</h3>
+          <p data-i18n="faq4_a">Les retraits sont traités via iMoney, NITA, Amana et Airtel Money.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="sup_title">Contacter l'Assistance</h2>
+        <p class="small" data-i18n="sup_desc">Besoin d'aide pour un pack, un code Gmail ou un retrait ? Envoyez un message ici :</p>
+        <form id="supportForm">
+          <label for="supName" data-i18n="lbl_sup_name">Nom / Numéro de téléphone</label>
+          <input type="text" id="supName" required />
+
+          <label for="supTopic" data-i18n="lbl_sup_topic">Sujet</label>
+          <select id="supTopic" required>
+            <option value="Activation" data-i18n="topic_act">Activation / Pack</option>
+            <option value="Retrait" data-i18n="topic_wd">Retrait (2,500F)</option>
+            <option value="Parrainage" data-i18n="topic_ref">Parrainage</option>
+            <option value="Gmail OTP" data-i18n="topic_otp">Code Gmail OTP</option>
+          </select>
+
+          <label for="supMessage" data-i18n="lbl_sup_msg">Message détaillé</label>
+          <textarea id="supMessage" rows="4" required></textarea>
+
+          <button type="submit" class="btn-green" data-i18n="btn_sup_send">Envoyer le message</button>
+          <p id="supMsg" class="msg"></p>
+        </form>
+
+        <div class="info-box" style="margin-top:16px;" data-i18n="sup_hotline">
+          Assistance rapide (WhatsApp) : +227 77 71 82 73
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
