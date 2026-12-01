@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohavex-Digital — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" data-lang="fr" onclick="applyLanguage('fr')">Français</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="applyLanguage('en')">English</button>
+        <button type="button" class="lang-btn" data-lang="ha" onclick="applyLanguage('ha')">Hausa</button>
+        <button type="button" class="lang-btn" data-lang="ar" onclick="applyLanguage('ar')">العربية</button>
+      </div>
+      <h1>MOHAVEX-DIGITAL</h1>
+      <p class="subtitle" data-i18n="dash_subtitle">Vidéos (10F), Statut WhatsApp (1.5F/vue), Parrainage &amp; Retrait (minimum 2,500F)</p>
+      <nav class="nav">
+        <a href="index.html" data-i18n="nav_auth">Inscription / Connexion</a>
+        <a href="packs.html" data-i18n="nav_packs">Packs &amp; Activation</a>
+        <a href="dashboard.html" class="active" data-i18n="nav_dash">Tableau de bord</a>
+        <a href="assistance.html" data-i18n="nav_help">Assistance &amp; FAQ</a>
+      </nav>
+    </header>
+
+    <div class="stats-grid">
+      <div class="card stat">
+        <span data-i18n="stat_balance">Solde disponible</span>
+        <strong id="balanceDisplay">0 FCFA</strong>
+      </div>
+      <div class="card stat">
+        <span data-i18n="stat_status">Statut du compte</span>
+        <strong id="activationStatus" data-i18n="stat_inactive">En attente / Inactif</strong>
+      </div>
+      <div class="card stat">
+        <span data-i18n="stat_refs">Nombre de parrainages</span>
+        <strong id="referralsCount">0</strong>
+      </div>
+      <div class="card stat">
+        <span data-i18n="stat_min_wd">Retrait minimum</span>
+        <strong>2,500 FCFA</strong>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 data-i18n="task1_title">1. Regarder des vidéos (10 FCFA / vidéo)</h2>
+        <p class="small" data-i18n="task1_desc">Regardez une courte vidéo pour gagner 10 FCFA. Combinez avec le parrainage pour atteindre 2,500 FCFA !</p>
+        <div class="task-item">
+          <span data-i18n="vid1">Vidéo #1 — Publicité Business (30s)</span>
+          <button type="button" data-i18n="btn_watch" onclick="watchVideo(1)">Regarder (+10F)</button>
+        </div>
+        <div class="task-item">
+          <span data-i18n="vid2">Vidéo #2 — Technologie Digitale (30s)</span>
+          <button type="button" data-i18n="btn_watch" onclick="watchVideo(2)">Regarder (+10F)</button>
+        </div>
+        <div class="task-item">
+          <span data-i18n="vid3">Vidéo #3 — Promo Entreprise (30s)</span>
+          <button type="button" data-i18n="btn_watch" onclick="watchVideo(3)">Regarder (+10F)</button>
+        </div>
+        <p id="videoMsg" class="msg"></p>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="task2_title">2. Statut WhatsApp (1.5 FCFA / Vue)</h2>
+        <p class="small" data-i18n="task2_desc">Publiez la publicité Mohavex-Digital sur votre Statut WhatsApp pendant 24h et entrez le nombre de vues.</p>
+        <form id="statusForm">
+          <label for="viewsInput" data-i18n="lbl_views">Nombre de vues obtenues</label>
+          <input type="number" id="viewsInput" min="1" placeholder="100" required />
+
+          <label for="statusProof" data-i18n="lbl_proof">Preuve / Lien capture d'écran</label>
+          <input type="text" id="statusProof" required />
+
+          <button type="submit" data-i18n="btn_calc_status">Calculer et envoyer pour validation</button>
+          <p id="statusTaskMsg" class="msg"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <h2 data-i18n="task3_title">3. Parrainage (Inviter des amis)</h2>
+        <p class="small" data-i18n="task3_desc">Lorsque votre filleul active un pack (2,100F / 5,500F / 12,000F), vous recevez votre commission.</p>
+        <label for="refLinkInput" data-i18n="lbl_ref_link">Votre lien de parrainage</label>
+        <input type="text" id="refLinkInput" readonly />
+        <button type="button" data-i18n="btn_copy_ref" onclick="copyRefLink()">Copier le lien de parrainage</button>
+        <p id="refMsg" class="msg"></p>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="task4_title">4. Retrait (Minimum 2,500 FCFA)</h2>
+        <form id="withdrawForm">
+          <label for="withdrawMethod" data-i18n="lbl_wd_method">Moyen de réception</label>
+          <select id="withdrawMethod" required>
+            <option value="iMoney">iMoney</option>
+            <option value="NITA">NITA (MyNITA)</option>
+            <option value="Amana">Amana</option>
+            <option value="Airtel Money">Airtel Money</option>
+          </select>
+
+          <label for="withdrawPhone" data-i18n="lbl_wd_phone">Numéro de réception</label>
+          <input type="tel" id="withdrawPhone" placeholder="9X XX XX XX" required />
+
+          <label for="withdrawAmount" data-i18n="lbl_wd_amount">Montant (Minimum 2,500 FCFA)</label>
+          <input type="number" id="withdrawAmount" min="2500" placeholder="2500" required />
+
+          <button type="submit" class="btn-green" data-i18n="btn_withdraw">Demander un retrait</button>
+          <p id="withdrawMsg" class="msg"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
