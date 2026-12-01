@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohavex-Digital — Packs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" data-lang="fr" onclick="applyLanguage('fr')">Français</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="applyLanguage('en')">English</button>
+        <button type="button" class="lang-btn" data-lang="ha" onclick="applyLanguage('ha')">Hausa</button>
+        <button type="button" class="lang-btn" data-lang="ar" onclick="applyLanguage('ar')">العربية</button>
+      </div>
+      <h1>MOHAVEX-DIGITAL</h1>
+      <p class="subtitle" data-i18n="packs_subtitle">Choisissez votre pack pour activer votre compte et gagner des commissions de parrainage</p>
+      <nav class="nav">
+        <a href="index.html" data-i18n="nav_auth">Inscription / Connexion</a>
+        <a href="packs.html" class="active" data-i18n="nav_packs">Packs &amp; Activation</a>
+        <a href="dashboard.html" data-i18n="nav_dash">Tableau de bord</a>
+        <a href="assistance.html" data-i18n="nav_help">Assistance &amp; FAQ</a>
+      </nav>
+    </header>
+
+    <div class="packs-grid">
+      <div class="card pack-card" id="card-basic">
+        <div>
+          <h3 data-i18n="pack_basic_name">Activation Basic</h3>
+          <div class="price">2,100 FCFA</div>
+          <div class="badge" data-i18n="pack_basic_comm">Commission Parrainage : 500 FCFA</div>
+          <ul>
+            <li data-i18n="pack_basic_b1">Activation du compte Mohavex-Digital</li>
+            <li data-i18n="pack_basic_b2">Regarder des vidéos (10 FCFA / vidéo)</li>
+            <li data-i18n="pack_basic_b3">Publier sur Statut WhatsApp (1.5 FCFA / vue)</li>
+            <li data-i18n="pack_basic_b4">Gagner des commissions de parrainage</li>
+          </ul>
+        </div>
+        <button type="button" data-i18n="btn_choose_basic" onclick="selectPack('Activation Basic', 2100, 500, 'card-basic')">Choisir Pack 2,100F</button>
+      </div>
+
+      <div class="card pack-card" id="card-standard">
+        <div>
+          <h3 data-i18n="pack_std_name">Pack Standard</h3>
+          <div class="price">5,500 FCFA</div>
+          <div class="badge" data-i18n="pack_std_comm">Commission Parrainage : 1,300 FCFA</div>
+          <ul>
+            <li data-i18n="pack_std_b1">Tous les avantages Activation Basic</li>
+            <li data-i18n="pack_std_b2">Plus d'opportunités de tâches et vidéos</li>
+            <li data-i18n="pack_std_b3">Bonne commission de parrainage (1,300F)</li>
+            <li data-i18n="pack_std_b4">Support prioritaire</li>
+          </ul>
+        </div>
+        <button type="button" data-i18n="btn_choose_std" onclick="selectPack('Pack Standard', 5500, 1300, 'card-standard')">Choisir Pack 5,500F</button>
+      </div>
+
+      <div class="card pack-card" id="card-vip">
+        <div>
+          <h3 data-i18n="pack_vip_name">Pack VIP</h3>
+          <div class="price">12,000 FCFA</div>
+          <div class="badge" data-i18n="pack_vip_comm">Commission Parrainage : 3,000 FCFA</div>
+          <ul>
+            <li data-i18n="pack_vip_b1">Tous les avantages Pack Standard</li>
+            <li data-i18n="pack_vip_b2">Commission maximale de parrainage (3,000F)</li>
+            <li data-i18n="pack_vip_b3">Traitement rapide des tâches &amp; retraits</li>
+            <li data-i18n="pack_vip_b4">Accès anticipé aux nouveautés</li>
+          </ul>
+        </div>
+        <button type="button" data-i18n="btn_choose_vip" onclick="selectPack('Pack VIP', 12000, 3000, 'card-vip')">Choisir Pack 12,000F</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="pay_section_title">Finaliser le paiement du Pack</h2>
+      <form id="packPaymentForm">
+        <label for="selectedPackInfo" data-i18n="lbl_selected_pack">Pack sélectionné</label>
+        <input type="text" id="selectedPackInfo" value="Aucun pack sélectionné pour le moment" readonly />
+
+        <label for="methodSelect" data-i18n="lbl_pay_method_pack">Choisir le moyen de paiement</label>
+        <select id="methodSelect" required>
+          <option value="" data-i18n="opt_pay_placeholder">-- Choisir un moyen --</option>
+          <option value="iMoney">iMoney</option>
+          <option value="NITA">NITA (MyNITA)</option>
+          <option value="Amana">Amana</option>
+          <option value="Airtel Money">Airtel Money</option>
+        </select>
+
+        <div class="info-box" id="paymentGuide" data-i18n="pay_guide_default">
+          Sélectionnez un Pack puis un moyen de paiement (iMoney, NITA, Amana ou Airtel Money).
+        </div>
+
+        <label for="payerPhone" data-i18n="lbl_payer_phone">Numéro ayant effectué le paiement</label>
+        <input type="tel" id="payerPhone" placeholder="9X XX XX XX" required />
+
+        <label for="txRef" data-i18n="lbl_tx_ref">Référence / ID de transaction</label>
+        <input type="text" id="txRef" placeholder="TX123456789" required />
+
+        <button type="submit" class="btn-green" data-i18n="btn_submit_pack">Envoyer la demande (En attente)</button>
+        <p id="packMsg" class="msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
